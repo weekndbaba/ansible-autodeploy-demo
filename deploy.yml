@@ -3,3 +3,7 @@
   tasks:
     - name: Test Ansible Ping
       ping:
+
+    - name: Print message
+      debug:
+        msg: "Hello from Ansible"
