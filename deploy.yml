@@ -1,9 +1,31 @@
 ---
 - hosts: local
+  gather_facts: yes
+
   tasks:
-    - name: Test Ansible Ping
+
+    - name: Show starting message
+      debug:
+        msg: "Starting Ansible Automation from Jenkins"
+
+    - name: Test connection using ping
       ping:
 
-    - name: Print message
+    - name: Create demo directory
+      file:
+        path: /tmp/ansible_demo
+        state: directory
+        mode: '0777'
+
+    - name: Copy hosts file
+      copy:
+        src: /etc/hosts
+        dest: /tmp/ansible_demo/hosts_copy
+
+    - name: Display system hostname
       debug:
-        msg: "Hello from Ansible"
+        var: ansible_hostname
+
+    - name: Show completion message
+      debug:
+        msg: "Automation completed successfully!"
